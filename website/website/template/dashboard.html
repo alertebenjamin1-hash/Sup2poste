@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+
+{% block title %}Tableau de bord - Sup2Poste{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <h1 class="mb-4">
+        <i class="bi bi-speedometer2"></i> Tableau de bord
+    </h1>
+
+    <!-- Statistiques -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card stat-card h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Total colis</h6>
+                    <h2 class="mb-0">{{ stats.total_parcels }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Livrés</h6>
+                    <h2 class="mb-0 text-success">{{ stats.delivered_parcels }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">En cours</h6>
+                    <h2 class="mb-0 text-primary">{{ stats.pending_parcels }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Problèmes</h6>
+                    <h2 class="mb-0 text-danger">{{ stats.problem_parcels }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Colis récents et activité -->
+    <div class="row g-4">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="bi bi-box-seam"></i> Colis récents</h5>
+                </div>
+                <div class="card-body">
+                    {% if recent_parcels %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>N° Suivi</th>
+                                        <th>Destinataire</th>
+                                        <th>Statut</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for parcel in recent_parcels %}
+                                        <tr>
+                                            <td>
+                                                <a href="{% url 'parcel_detail' parcel.tracking_number %}">
+                                                    <code>{{ parcel.tracking_number }}</code>
+                                                </a>
+                                            </td>
+                                            <td>{{ parcel.recipient_name }}</td>
+                                            <td>
+                                                <span class="status-badge status-{{ parcel.status }}">
+                                                    {{ parcel.get_status_display }}
+                                                </span>
+                                            </td>
+                                            <td>{{ parcel.created_at|date:"d/m/Y" }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        <a href="{% url 'parcel_list' %}" class="btn btn-sm btn-outline-primary">
+                            Voir tous les colis <i class="bi bi-arrow-right"></i>
+                        </a>
+                    {% else %}
+                        <p class="text-muted">Aucun colis pour le moment.</p>
+                        <a href="{% url 'parcel_create' %}" class="btn btn-primary">
+                            <i class="bi bi-plus-circle"></i> Créer un colis
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="bi bi-activity"></i> Activité récente</h5>
+                </div>
+                <div class="card-body">
+                    {% if recent_activity %}
+                        <div class="timeline">
+                            {% for activity in recent_activity %}
+                                <div class="mb-3">
+                                    <small class="text-muted">{{ activity.created_at|date:"d/m H:i" }}</small>
+                                    <p class="mb-0">
+                                        <span class="status-badge status-{{ activity.status }}">
+                                            {{ activity.get_status_display }}
+                                        </span>
+                                        <br>
+                                        <small><code>{{ activity.parcel.tracking_number }}</code></small>
+                                    </p>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted">Aucune activité récente.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

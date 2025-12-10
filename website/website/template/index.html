@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container text-center">
+        <h1 class="display-3 fw-bold mb-4">
+            <i class="bi bi-truck"></i> Bienvenue sur Sup2Poste
+        </h1>
+        <p class="lead mb-4">
+            Votre solution complète pour l'envoi et le suivi de colis en temps réel
+        </p>
+        {% if not user.is_authenticated %}
+            <div class="mt-4">
+                <a href="{% url 'register' %}" class="btn btn-light btn-lg me-2">
+                    <i class="bi bi-person-plus"></i> S'inscrire
+                </a>
+                <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg">
+                    <i class="bi bi-box-arrow-in-right"></i> Se connecter
+                </a>
+            </div>
+        {% else %}
+            <div class="mt-4">
+                <a href="{% url 'parcel_create' %}" class="btn btn-light btn-lg me-2">
+                    <i class="bi bi-plus-circle"></i> Envoyer un colis
+                </a>
+                <a href="{% url 'dashboard' %}" class="btn btn-outline-light btn-lg">
+                    <i class="bi bi-speedometer2"></i> Mon tableau de bord
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="container my-5">
+    <div class="row text-center mb-5">
+        <div class="col-md-12">
+            <h2 class="display-5 fw-bold mb-3">Pourquoi choisir Sup2Poste ?</h2>
+            <p class="text-muted">Des solutions adaptées à tous vos besoins d'envoi</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 text-center p-4">
+                <div class="card-body">
+                    <i class="bi bi-lightning-charge-fill text-primary" style="font-size: 3rem;"></i>
+                    <h3 class="card-title mt-3">Rapide</h3>
+                    <p class="card-text text-muted">
+                        Envoyez vos colis en quelques clics et suivez-les en temps réel
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 text-center p-4">
+                <div class="card-body">
+                    <i class="bi bi-shield-check text-success" style="font-size: 3rem;"></i>
+                    <h3 class="card-title mt-3">Sécurisé</h3>
+                    <p class="card-text text-muted">
+                        Vos colis sont assurés et suivis à chaque étape du parcours
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 text-center p-4">
+                <div class="card-body">
+                    <i class="bi bi-cash-coin text-warning" style="font-size: 3rem;"></i>
+                    <h3 class="card-title mt-3">Économique</h3>
+                    <p class="card-text text-muted">
+                        Tarifs transparents calculés selon le poids et la distance
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How it works -->
+<section class="bg-light py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-md-12">
+                <h2 class="display-5 fw-bold mb-3">Comment ça marche ?</h2>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-3 text-center">
+                <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px; font-size: 2rem;">
+                    1
+                </div>
+                <h5>Créez un compte</h5>
+                <p class="text-muted">Inscription rapide en quelques secondes</p>
+            </div>
+
+            <div class="col-md-3 text-center">
+                <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px; font-size: 2rem;">
+                    2
+                </div>
+                <h5>Renseignez les détails</h5>
+                <p class="text-muted">Indiquez les adresses et le poids</p>
+            </div>
+
+            <div class="col-md-3 text-center">
+                <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px; font-size: 2rem;">
+                    3
+                </div>
+                <h5>Payez en ligne</h5>
+                <p class="text-muted">Paiement sécurisé par carte ou PayPal</p>
+            </div>
+
+            <div class="col-md-3 text-center">
+                <div class="rounded-circle bg-success text-white d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px; font-size: 2rem;">
+                    <i class="bi bi-check-lg"></i>
+                </div>
+                <h5>Suivez votre colis</h5>
+                <p class="text-muted">Suivi en temps réel jusqu'à la livraison</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="container my-5 py-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto text-center">
+            <h2 class="display-5 fw-bold mb-4">Prêt à envoyer votre premier colis ?</h2>
+            <p class="lead text-muted mb-4">
+                Rejoignez des milliers d'utilisateurs qui font confiance à Sup2Poste pour leurs envois
+            </p>
+            {% if not user.is_authenticated %}
+                <a href="{% url 'register' %}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-rocket-takeoff"></i> Commencer maintenant
+                </a>
+            {% else %}
+                <a href="{% url 'parcel_create' %}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-plus-circle"></i> Créer un envoi
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

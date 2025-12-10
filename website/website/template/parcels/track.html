@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Suivre un colis - Sup2Poste{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4">
+                        <i class="bi bi-search"></i> Suivre votre colis
+                    </h2>
+
+                    <form method="get" class="mb-4">
+                        <div class="input-group input-group-lg">
+                            <input type="text"
+                                   name="tracking_number"
+                                   class="form-control"
+                                   placeholder="Entrez votre numéro de suivi (ex: SP123456789012)"
+                                   value="{{ tracking_number }}"
+                                   required>
+                            <button class="btn btn-primary" type="submit">
+                                <i class="bi bi-search"></i> Rechercher
+                            </button>
+                        </div>
+                    </form>
+
+                    {% if parcel %}
+                        <div class="alert alert-info">
+                            <h5><i class="bi bi-box-seam"></i> Colis trouvé !</h5>
+                            <p class="mb-0">N° de suivi: <code class="tracking-number">{{ parcel.tracking_number }}</code></p>
+                        </div>
+
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5>Statut actuel:</h5>
+                                    <span class="status-badge status-{{ parcel.status }}">
+                                        {{ parcel.get_status_display }}
+                                    </span>
+                                </div>
+
+                                <p><strong>De:</strong> {{ parcel.address_departure }}</p>
+                                <p><strong>À:</strong> {{ parcel.address_arrival }}</p>
+                                <p><strong>Destinataire:</strong> {{ parcel.recipient_name }}</p>
+                                <p><strong>Date d'envoi:</strong> {{ parcel.created_at|date:"d/m/Y H:i" }}</p>
+                            </div>
+                        </div>
+
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'parcel_detail' parcel.tracking_number %}" class="btn btn-primary w-100">
+                                <i class="bi bi-eye"></i> Voir tous les détails
+                            </a>
+                        {% endif %}
+                    {% elif tracking_number %}
+                        <div class="alert alert-warning">
+                            <i class="bi bi-exclamation-triangle"></i>
+                            Aucun colis trouvé avec ce numéro de suivi.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

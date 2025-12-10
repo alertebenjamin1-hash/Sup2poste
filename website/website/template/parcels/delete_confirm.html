@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Supprimer le colis - Sup2Poste{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0"><i class="bi bi-trash"></i> Confirmer la suppression</h4>
+                </div>
+                <div class="card-body">
+                    <p>Êtes-vous sûr de vouloir supprimer le colis suivant ?</p>
+
+                    <div class="alert alert-warning">
+                        <strong>N° de suivi:</strong> <code>{{ parcel.tracking_number }}</code><br>
+                        <strong>Destinataire:</strong> {{ parcel.recipient_name }}<br>
+                        <strong>Prix:</strong> {{ parcel.price }} €
+                    </div>
+
+                    <p class="text-danger">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        Cette action est irréversible !
+                    </p>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash"></i> Oui, supprimer
+                            </button>
+                            <a href="{% url 'parcel_detail' parcel.tracking_number %}" class="btn btn-secondary">
+                                Annuler
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
